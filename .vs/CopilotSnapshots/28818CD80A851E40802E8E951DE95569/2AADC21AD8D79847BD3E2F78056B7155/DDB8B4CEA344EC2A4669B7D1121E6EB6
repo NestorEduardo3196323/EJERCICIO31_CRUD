@@ -1,0 +1,250 @@
+﻿using System;
+using System.Data;
+using System.Data.OleDb;
+using System.Windows.Forms;
+using System.Configuration;
+
+namespace Imprimir_forma_ascendente_3196323
+{
+    public partial class Form1 : Form
+    {
+        string connStr = @"Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\nesto\Desktop\DSA 3°\Prof. Arcides\Modulo 1\Practica 3\CRUDS\Bases de datos\Imprimir_forma_ascendente_3196323.accdb;";
+
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        // ── Al cargar el formulario ─────────────────────────────
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            CargarGrid();
+        }
+
+        // ═══════════════════════════════════════════════════════
+        //  ORDENAR  (solo ifs + swaps, sin Sort ni listas)
+        // ═══════════════════════════════════════════════════════
+        private void btnOrdenar_Click(object sender, EventArgs e)
+        {
+            double a, b, c, tmp;
+
+            if (!double.TryParse(txtN1.Text, out a) ||
+                !double.TryParse(txtN2.Text, out b) ||
+                !double.TryParse(txtN3.Text, out c))
+            {
+                MessageBox.Show("Ingresa tres números válidos.");
+                return;
+            }
+
+            if (a > b) { tmp = a; a = b; b = tmp; }
+            if (a > c) { tmp = a; a = c; c = tmp; }
+            if (b > c) { tmp = b; b = c; c = tmp; }
+
+            txtO1.Text = a.ToString();
+            txtO2.Text = b.ToString();
+            txtO3.Text = c.ToString();
+        }
+
+        // ═══════════════════════════════════════════════════════
+        //  GUARDAR  (INSERT)
+        // ═══════════════════════════════════════════════════════
+        private void btnGuardar_Click(object sender, EventArgs e)
+        {
+            // Primero ordenar
+            btnOrdenar_Click(sender, e);
+            if (txtO1.Text == "") return;
+
+            try
+            {
+                string sql = "INSERT INTO Orden3Numeros_3196323 " +
+                             "(Numero1,Numero2,Numero3,Orden1,Orden2,Orden3,Fecha) " +
+                             "VALUES (@n1,@n2,@n3,@o1,@o2,@o3,@f)";
+
+                OleDbConnection conn = new OleDbConnection(connStr);
+                OleDbCommand cmd = new OleDbCommand(sql, conn);
+                conn.Open();
+                cmd.Parameters.AddWithValue("@n1", double.Parse(txtN1.Text));
+                cmd.Parameters.AddWithValue("@n2", double.Parse(txtN2.Text));
+                cmd.Parameters.AddWithValue("@n3", double.Parse(txtN3.Text));
+                cmd.Parameters.AddWithValue("@o1", double.Parse(txtO1.Text));
+                cmd.Parameters.AddWithValue("@o2", double.Parse(txtO2.Text));
+                cmd.Parameters.AddWithValue("@o3", double.Parse(txtO3.Text));
+                cmd.Parameters.AddWithValue("@f", DateTime.Now);
+                cmd.ExecuteNonQuery();
+                conn.Close();
+
+                MessageBox.Show("Guardado correctamente.");
+                CargarGrid();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error: " + ex.Message);
+            }
+        }
+
+        // ═══════════════════════════════════════════════════════
+        //  CONSULTAR  (por ID → campos | sin ID → grid)
+        // ═══════════════════════════════════════════════════════
+        private void btnConsultar_Click(object sender, EventArgs e)
+        {
+            if (txtId.Text == "")
+            {
+                CargarGrid();
+                return;
+            }
+
+            try
+            {
+                string sql = "SELECT * FROM Orden3Numeros_3196323 WHERE Id=" + txtId.Text;
+                OleDbConnection conn = new OleDbConnection(connStr);
+                OleDbCommand cmd = new OleDbCommand(sql, conn);
+                conn.Open();
+                OleDbDataReader dr = cmd.ExecuteReader();
+
+                if (dr.Read())
+                {
+                    txtN1.Text = dr["Numero1"].ToString();
+                    txtN2.Text = dr["Numero2"].ToString();
+                    txtN3.Text = dr["Numero3"].ToString();
+                    txtO1.Text = dr["Orden1"].ToString();
+                    txtO2.Text = dr["Orden2"].ToString();
+                    txtO3.Text = dr["Orden3"].ToString();
+                }
+                else
+                {
+                    MessageBox.Show("No se encontró el ID.");
+                }
+
+                conn.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error: " + ex.Message);
+            }
+        }
+
+        // ═══════════════════════════════════════════════════════
+        //  ACTUALIZAR  (UPDATE por ID)
+        // ═══════════════════════════════════════════════════════
+        private void btnActualizar_Click(object sender, EventArgs e)
+        {
+            if (txtId.Text == "") { MessageBox.Show("Ingresa un ID."); return; }
+
+            // Recalcular orden
+            btnOrdenar_Click(sender, e);
+
+            try
+            {
+                string sql = "UPDATE Orden3Numeros_3196323 SET " +
+                             "Numero1=@n1,Numero2=@n2,Numero3=@n3," +
+                             "Orden1=@o1,Orden2=@o2,Orden3=@o3,Fecha=@f " +
+                             "WHERE Id=@id";
+
+                OleDbConnection conn = new OleDbConnection(connStr);
+                OleDbCommand cmd = new OleDbCommand(sql, conn);
+                conn.Open();
+                cmd.Parameters.AddWithValue("@n1", double.Parse(txtN1.Text));
+                cmd.Parameters.AddWithValue("@n2", double.Parse(txtN2.Text));
+                cmd.Parameters.AddWithValue("@n3", double.Parse(txtN3.Text));
+                cmd.Parameters.AddWithValue("@o1", double.Parse(txtO1.Text));
+                cmd.Parameters.AddWithValue("@o2", double.Parse(txtO2.Text));
+                cmd.Parameters.AddWithValue("@o3", double.Parse(txtO3.Text));
+                cmd.Parameters.AddWithValue("@f", DateTime.Now);
+                cmd.Parameters.AddWithValue("@id", int.Parse(txtId.Text));
+                cmd.ExecuteNonQuery();
+                conn.Close();
+
+                MessageBox.Show("Actualizado correctamente.");
+                CargarGrid();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error: " + ex.Message);
+            }
+        }
+
+        // ═══════════════════════════════════════════════════════
+        //  ELIMINAR  (DELETE por ID)
+        // ═══════════════════════════════════════════════════════
+        private void btnEliminar_Click(object sender, EventArgs e)
+        {
+            if (txtId.Text == "") { MessageBox.Show("Ingresa un ID."); return; }
+
+            if (MessageBox.Show("¿Eliminar ID " + txtId.Text + "?", "Confirmar",
+                MessageBoxButtons.YesNo) == DialogResult.No) return;
+
+            try
+            {
+                string sql = "DELETE FROM Orden3Numeros_3196323 WHERE Id=" + txtId.Text;
+                OleDbConnection conn = new OleDbConnection(connStr);
+                OleDbCommand cmd = new OleDbCommand(sql, conn);
+                conn.Open();
+                cmd.ExecuteNonQuery();
+                conn.Close();
+
+                MessageBox.Show("Eliminado correctamente.");
+                Limpiar();
+                CargarGrid();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error: " + ex.Message);
+            }
+        }
+
+        // ═══════════════════════════════════════════════════════
+        //  LIMPIAR
+        // ═══════════════════════════════════════════════════════
+        private void btnLimpiar_Click(object sender, EventArgs e)
+        {
+            Limpiar();
+        }
+
+        // ═══════════════════════════════════════════════════════
+        //  CLIC EN FILA DEL GRID → carga los campos
+        // ═══════════════════════════════════════════════════════
+        private void dgvDatos_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+            DataGridViewRow r = dgvDatos.Rows[e.RowIndex];
+            txtId.Text = r.Cells["Id"].Value.ToString();
+            txtN1.Text = r.Cells["Numero1"].Value.ToString();
+            txtN2.Text = r.Cells["Numero2"].Value.ToString();
+            txtN3.Text = r.Cells["Numero3"].Value.ToString();
+            txtO1.Text = r.Cells["Orden1"].Value.ToString();
+            txtO2.Text = r.Cells["Orden2"].Value.ToString();
+            txtO3.Text = r.Cells["Orden3"].Value.ToString();
+        }
+
+        // ═══════════════════════════════════════════════════════
+        //  MÉTODOS AUXILIARES
+        // ═══════════════════════════════════════════════════════
+        private void CargarGrid()
+        {
+            try
+            {
+                string sql = "SELECT * FROM Orden3Numeros_3196323 ORDER BY Id DESC";
+                OleDbConnection conn = new OleDbConnection(connStr);
+                OleDbDataAdapter da = new OleDbDataAdapter(sql, conn);
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+                dgvDatos.DataSource = dt;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al cargar: " + ex.Message);
+            }
+        }
+
+        private void Limpiar()
+        {
+            txtId.Text = "";
+            txtN1.Text = "";
+            txtN2.Text = "";
+            txtN3.Text = "";
+            txtO1.Text = "";
+            txtO2.Text = "";
+            txtO3.Text = "";
+        }
+    }
+}

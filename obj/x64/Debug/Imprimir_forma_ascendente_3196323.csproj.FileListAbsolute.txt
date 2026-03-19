@@ -1,0 +1,9 @@
+C:\Users\nesto\Desktop\DSA 3°\Prof. Arcides\Modulo 1\Practica 3\CRUDS\Imprimir_forma_ascendente_3196323\bin\x64\Debug\Imprimir_forma_ascendente_3196323.exe.config
+C:\Users\nesto\Desktop\DSA 3°\Prof. Arcides\Modulo 1\Practica 3\CRUDS\Imprimir_forma_ascendente_3196323\bin\x64\Debug\Imprimir_forma_ascendente_3196323.exe
+C:\Users\nesto\Desktop\DSA 3°\Prof. Arcides\Modulo 1\Practica 3\CRUDS\Imprimir_forma_ascendente_3196323\bin\x64\Debug\Imprimir_forma_ascendente_3196323.pdb
+C:\Users\nesto\Desktop\DSA 3°\Prof. Arcides\Modulo 1\Practica 3\CRUDS\Imprimir_forma_ascendente_3196323\obj\x64\Debug\Imprimir_forma_ascendente_3196323.csproj.AssemblyReference.cache
+C:\Users\nesto\Desktop\DSA 3°\Prof. Arcides\Modulo 1\Practica 3\CRUDS\Imprimir_forma_ascendente_3196323\obj\x64\Debug\Imprimir_forma_ascendente_3196323.Form1.resources
+C:\Users\nesto\Desktop\DSA 3°\Prof. Arcides\Modulo 1\Practica 3\CRUDS\Imprimir_forma_ascendente_3196323\obj\x64\Debug\Imprimir_forma_ascendente_3196323.csproj.GenerateResource.cache
+C:\Users\nesto\Desktop\DSA 3°\Prof. Arcides\Modulo 1\Practica 3\CRUDS\Imprimir_forma_ascendente_3196323\obj\x64\Debug\Imprimir_forma_ascendente_3196323.csproj.CoreCompileInputs.cache
+C:\Users\nesto\Desktop\DSA 3°\Prof. Arcides\Modulo 1\Practica 3\CRUDS\Imprimir_forma_ascendente_3196323\obj\x64\Debug\Imprimir_forma_ascendente_3196323.exe
+C:\Users\nesto\Desktop\DSA 3°\Prof. Arcides\Modulo 1\Practica 3\CRUDS\Imprimir_forma_ascendente_3196323\obj\x64\Debug\Imprimir_forma_ascendente_3196323.pdb
